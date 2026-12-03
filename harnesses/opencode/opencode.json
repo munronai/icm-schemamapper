@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "mcp": {
+    "icm-schema-mapper": {
+      "type": "local",
+      "command": [
+        "node",
+        "apps/mcp-server/dist/index.js"
+      ],
+      "environment": {
+        "ICM_WORKSPACE_ROOT": "."
+      },
+      "enabled": true
+    }
+  }
+}

@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --config vite.config.web.ts",
+    "build:mcp-app": "vite build --config vite.config.mcp-app.ts",
+    "build:web": "vite build --config vite.config.web.ts",
+    "build": "npm run build:mcp-app && npm run build:web",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "clean": "rm -rf dist *.tsbuildinfo"

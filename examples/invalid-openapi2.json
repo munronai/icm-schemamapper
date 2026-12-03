@@ -1,0 +1,19 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Legacy Swagger 2.0 Service",
+    "version": "1.0.0"
+  },
+  "basePath": "/v1",
+  "paths": {},
+  "definitions": {
+    "LegacyUser": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    }
+  }
+}

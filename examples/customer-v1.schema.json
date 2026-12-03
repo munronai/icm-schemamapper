@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icm-mapper.local/examples/customer-v1.schema.json",
+  "title": "CustomerV1",
+  "description": "Legacy customer payload schema (v1)",
+  "type": "object",
+  "required": ["cust_id", "full_name", "email_addr", "account_status", "created_epoch"],
+  "additionalProperties": false,
+  "properties": {
+    "cust_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique customer identifier"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Customer full name as single string"
+    },
+    "email_addr": {
+      "type": "string",
+      "format": "email",
+      "description": "Primary email address"
+    },
+    "account_status": {
+      "type": "string",
+      "enum": ["A", "P", "S"],
+      "description": "A=active, P=pending, S=suspended"
+    },
+    "created_epoch": {
+      "type": "integer",
+      "description": "Creation timestamp in Unix epoch seconds"
+    },
+    "billing_address": {
+      "type": "object",
+      "required": ["street", "city", "postal_code"],
+      "properties": {
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "postal_code": { "type": "string" },
+        "country_code": { "type": "string", "default": "US" }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "legacy_fax": {
+      "type": "string",
+      "description": "Deprecated fax number field"
+    }
+  }
+}

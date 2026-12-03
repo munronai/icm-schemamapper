@@ -1,0 +1,63 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://icm-mapper.local/examples/customer-v2.schema.yaml
+title: CustomerV2
+description: Modernized customer profile schema (v2)
+type: object
+required:
+  - customerId
+  - firstName
+  - lastName
+  - email
+  - status
+  - createdAt
+  - schemaVersion
+additionalProperties: false
+properties:
+  customerId:
+    type: string
+    format: uuid
+    description: Canonical customer UUID
+  firstName:
+    type: string
+    description: Given name extracted from full name
+  lastName:
+    type: string
+    description: Family name extracted from full name
+  email:
+    type: string
+    format: email
+  status:
+    type: string
+    enum:
+      - active
+      - pending
+      - suspended
+  createdAt:
+    type: string
+    format: date-time
+    description: ISO-8601 creation timestamp
+  schemaVersion:
+    type: string
+    description: Fixed target schema version marker
+  address:
+    type: object
+    required:
+      - line1
+      - city
+      - zip
+    properties:
+      line1:
+        type: string
+      city:
+        type: string
+      zip:
+        type: string
+      country:
+        type: string
+  labels:
+    type: array
+    items:
+      type: string
+  marketingOptIn:
+    type: boolean
+    description: Optional marketing preference

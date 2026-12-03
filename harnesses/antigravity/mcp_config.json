@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "icm-schema-mapper": {
+      "command": "node",
+      "args": ["apps/mcp-server/dist/index.js"],
+      "env": {
+        "ICM_WORKSPACE_ROOT": "."
+      }
+    }
+  }
+}

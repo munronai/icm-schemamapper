@@ -1,0 +1,10 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: BrokenYamlSchema
+type: object
+properties:
+  bad_indent:
+    type: string
+   description: [unclosed bracket
+    enum:
+      - one
+      two

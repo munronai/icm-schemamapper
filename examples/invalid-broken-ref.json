@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrokenRefSchema",
+  "type": "object",
+  "required": ["id", "shippingAddress"],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "shippingAddress": {
+      "$ref": "#/$defs/NonExistentAddress"
+    }
+  },
+  "$defs": {
+    "BillingAddress": {
+      "type": "object",
+      "properties": {
+        "street": { "type": "string" }
+      }
+    }
+  }
+}

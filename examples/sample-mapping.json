@@ -1,0 +1,173 @@
+{
+  "version": "1.0",
+  "runId": "example-customer-v1-to-v2",
+  "revision": 1,
+  "sourceId": "customer-v1",
+  "targetId": "customer-v2",
+  "mappings": [
+    {
+      "id": "map-customer-id",
+      "sourceNodeIds": ["src.cust_id"],
+      "targetNodeIds": ["tgt.customerId"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "direct"
+      },
+      "confidence": "high",
+      "origin": "llm",
+      "status": "proposed",
+      "rationale": "Exact UUID customer identifier match"
+    },
+    {
+      "id": "map-full-name-split",
+      "sourceNodeIds": ["src.full_name"],
+      "targetNodeIds": ["tgt.firstName", "tgt.lastName"],
+      "cardinality": "1:N",
+      "transform": {
+        "kind": "split",
+        "expression": "split(full_name, ' ', [firstName, lastName])"
+      },
+      "confidence": "medium",
+      "origin": "llm",
+      "status": "proposed",
+      "rationale": "Split legacy single full_name into firstName and lastName"
+    },
+    {
+      "id": "map-email",
+      "sourceNodeIds": ["src.email_addr"],
+      "targetNodeIds": ["tgt.email"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "direct"
+      },
+      "confidence": "high",
+      "origin": "llm",
+      "status": "accepted",
+      "rationale": "Both fields use string email format"
+    },
+    {
+      "id": "map-status-enum",
+      "sourceNodeIds": ["src.account_status"],
+      "targetNodeIds": ["tgt.status"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "enum_map",
+        "enumMap": {
+          "A": "active",
+          "P": "pending",
+          "S": "suspended"
+        }
+      },
+      "confidence": "high",
+      "origin": "llm",
+      "status": "proposed",
+      "rationale": "Single-letter status codes map 1:1 to descriptive v2 enum"
+    },
+    {
+      "id": "map-created-at",
+      "sourceNodeIds": ["src.created_epoch"],
+      "targetNodeIds": ["tgt.createdAt"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "type_cast",
+        "expression": "toIso8601(created_epoch * 1000)"
+      },
+      "confidence": "high",
+      "origin": "llm",
+      "status": "proposed",
+      "rationale": "Convert Unix epoch seconds integer to ISO-8601 date-time string"
+    },
+    {
+      "id": "map-schema-version-const",
+      "sourceNodeIds": [],
+      "targetNodeIds": ["tgt.schemaVersion"],
+      "cardinality": "const",
+      "transform": {
+        "kind": "constant",
+        "defaultValue": "2.0"
+      },
+      "confidence": "high",
+      "origin": "manual",
+      "status": "accepted",
+      "rationale": "Required v2 version marker has no v1 source field"
+    },
+    {
+      "id": "map-address-street",
+      "sourceNodeIds": ["src.billing_address.street"],
+      "targetNodeIds": ["tgt.address.line1"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "direct"
+      },
+      "confidence": "high",
+      "origin": "llm",
+      "status": "proposed"
+    },
+    {
+      "id": "map-address-city",
+      "sourceNodeIds": ["src.billing_address.city"],
+      "targetNodeIds": ["tgt.address.city"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "direct"
+      },
+      "confidence": "high",
+      "origin": "llm",
+      "status": "proposed"
+    },
+    {
+      "id": "map-address-zip",
+      "sourceNodeIds": ["src.billing_address.postal_code"],
+      "targetNodeIds": ["tgt.address.zip"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "direct"
+      },
+      "confidence": "high",
+      "origin": "llm",
+      "status": "proposed"
+    },
+    {
+      "id": "map-address-country",
+      "sourceNodeIds": ["src.billing_address.country_code"],
+      "targetNodeIds": ["tgt.address.country"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "direct",
+        "defaultValue": "US"
+      },
+      "confidence": "high",
+      "origin": "llm",
+      "status": "proposed"
+    },
+    {
+      "id": "map-tags-labels",
+      "sourceNodeIds": ["src.tags"],
+      "targetNodeIds": ["tgt.labels"],
+      "cardinality": "1:1",
+      "transform": {
+        "kind": "direct"
+      },
+      "confidence": "medium",
+      "origin": "llm",
+      "status": "proposed",
+      "rationale": "Both represent string tag arrays"
+    }
+  ],
+  "unmappedSource": [
+    {
+      "nodeId": "src.legacy_fax",
+      "jsonPointer": "/properties/legacy_fax",
+      "required": false,
+      "reason": "Fax number removed in CustomerV2"
+    }
+  ],
+  "unmappedTarget": [
+    {
+      "nodeId": "tgt.marketingOptIn",
+      "jsonPointer": "/properties/marketingOptIn",
+      "required": false,
+      "reason": "New optional preference field in CustomerV2"
+    }
+  ]
+}

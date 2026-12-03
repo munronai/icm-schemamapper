@@ -1,0 +1,59 @@
+openapi: "3.1.0"
+info:
+  title: Orders API v1
+  version: "1.0.0"
+  description: Legacy Orders API with multiple component schemas for componentRef testing
+paths:
+  /v1/orders:
+    post:
+      summary: Create order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderRequest"
+      responses:
+        "201":
+          description: Created
+components:
+  schemas:
+    OrderRequest:
+      type: object
+      required:
+        - order_id
+        - customer_ref
+        - items
+        - total_cents
+      properties:
+        order_id:
+          type: string
+          format: uuid
+        customer_ref:
+          type: string
+        currency:
+          type: string
+          enum: ["USD", "EUR", "GBP"]
+        total_cents:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/LineItem"
+    LineItem:
+      type: object
+      required:
+        - sku
+        - qty
+        - unit_price_cents
+      properties:
+        sku:
+          type: string
+        qty:
+          type: integer
+        unit_price_cents:
+          type: integer
+        note:
+          type:
+            - string
+            - "null"

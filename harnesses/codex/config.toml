@@ -1,0 +1,9 @@
+# Codex CLI / IDE MCP configuration snippet
+# Merge into ~/.codex/config.toml or project .codex/config.toml
+
+[mcp_servers.icm-schema-mapper]
+command = "node"
+args = ["apps/mcp-server/dist/index.js"]
+
+[mcp_servers.icm-schema-mapper.env]
+ICM_WORKSPACE_ROOT = "."

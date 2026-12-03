@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "build:libs": "tsc -b packages/core packages/overlay-generator packages/mermaid-schemamap",
-    "build": "tsc -b && npm run build -w @icm-mapper/mapper-ui --if-present",
+    "build": "tsc -b && chmod +x apps/cli/dist/index.js apps/mcp-server/dist/index.js && npm run build -w @icm-mapper/mapper-ui --if-present",
     "typecheck": "tsc -b && npm run typecheck -w @icm-mapper/mapper-ui",
     "test": "npm run test --workspaces --if-present",
     "clean": "tsc -b --clean && npm run clean --workspaces --if-present"

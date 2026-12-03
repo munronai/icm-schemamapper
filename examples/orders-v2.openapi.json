@@ -1,0 +1,71 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Orders API v2",
+    "version": "2.0.0",
+    "description": "Target Orders API v2 specification"
+  },
+  "paths": {
+    "/v2/orders": {
+      "post": {
+        "summary": "Submit order",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderV2"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order accepted"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OrderV2": {
+        "type": "object",
+        "required": ["id", "customerId", "lineItems", "totalAmount", "currencyCode"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "currencyCode": {
+            "type": "string",
+            "enum": ["USD", "EUR", "GBP"]
+          },
+          "totalAmount": {
+            "type": "number",
+            "description": "Decimal currency total converted from cents"
+          },
+          "lineItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineV2"
+            }
+          }
+        }
+      },
+      "OrderLineV2": {
+        "type": "object",
+        "required": ["productSku", "quantity", "unitPrice"],
+        "properties": {
+          "productSku": { "type": "string" },
+          "quantity": { "type": "integer" },
+          "unitPrice": { "type": "number" }
+        }
+      }
+    }
+  }
+}
