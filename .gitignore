@@ -1,0 +1,6 @@
+node_modules/
+dist/
+runs/*
+!runs/_template/
+.DS_Store
+*.tsbuildinfo

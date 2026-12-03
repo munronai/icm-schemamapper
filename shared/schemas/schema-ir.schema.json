@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://icm-mapper.local/schemas/schema-ir.schema.json",
+  "title": "SchemaIR",
+  "description": "Normalized intermediate representation of a JSON Schema or OpenAPI component schema.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "sourceKind",
+    "sourceRef",
+    "rootNodeId",
+    "nodes",
+    "rootChildren"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "sourceKind": {
+      "type": "string",
+      "enum": ["json-schema", "openapi-3.0", "openapi-3.1"]
+    },
+    "sourceRef": {
+      "type": "string"
+    },
+    "rootNodeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/SchemaNode"
+      }
+    },
+    "rootChildren": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rawDocument": {},
+    "componentPath": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "SchemaNode": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "jsonPointer",
+        "jsonPath",
+        "type",
+        "required",
+        "children"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "jsonPointer": {
+          "type": "string"
+        },
+        "jsonPath": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "enum": {
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": "string"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "itemsNodeId": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

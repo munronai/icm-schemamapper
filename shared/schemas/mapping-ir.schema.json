@@ -1,0 +1,162 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://icm-mapper.local/schemas/mapping-ir.schema.json",
+  "title": "MappingIR",
+  "description": "Canonical schema-to-schema field mapping intermediate representation.",
+  "type": "object",
+  "required": [
+    "version",
+    "runId",
+    "revision",
+    "sourceId",
+    "targetId",
+    "mappings",
+    "unmappedSource",
+    "unmappedTarget"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/FieldMapping"
+      }
+    },
+    "unmappedSource": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/UnmappedEntry"
+      }
+    },
+    "unmappedTarget": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/UnmappedEntry"
+      }
+    }
+  },
+  "definitions": {
+    "TransformSpec": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "expression",
+            "enum_map",
+            "concat",
+            "split",
+            "constant",
+            "type_cast"
+          ]
+        },
+        "expression": {
+          "type": "string"
+        },
+        "enumMap": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "defaultValue": {}
+      }
+    },
+    "FieldMapping": {
+      "type": "object",
+      "required": [
+        "id",
+        "sourceNodeIds",
+        "targetNodeIds",
+        "cardinality",
+        "transform",
+        "confidence",
+        "origin",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceNodeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "targetNodeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cardinality": {
+          "type": "string",
+          "enum": ["1:1", "1:N", "N:1", "const"]
+        },
+        "transform": {
+          "$ref": "#/definitions/TransformSpec"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["llm", "manual"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["proposed", "accepted", "modified", "rejected"]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "UnmappedEntry": {
+      "type": "object",
+      "required": ["nodeId", "jsonPointer", "required"],
+      "additionalProperties": false,
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jsonPointer": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

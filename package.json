@@ -1,0 +1,22 @@
+{
+  "name": "icm-schema-mapper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:libs": "tsc -b packages/core packages/overlay-generator packages/mermaid-schemamap",
+    "build": "tsc -b && npm run build -w @icm-mapper/mapper-ui --if-present",
+    "typecheck": "tsc -b && npm run typecheck -w @icm-mapper/mapper-ui",
+    "test": "npm run test --workspaces --if-present",
+    "clean": "tsc -b --clean && npm run clean --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
